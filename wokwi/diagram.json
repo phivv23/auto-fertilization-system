@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Smart Garden IoT Demo",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 30, "left": 20, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -90, "left": 280, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "soilA", "top": 90, "left": 310, "attrs": { "value": "55" } },
+    { "type": "wokwi-potentiometer", "id": "soilB", "top": 205, "left": 310, "attrs": { "value": "62" } },
+    { "type": "wokwi-potentiometer", "id": "waterLevel", "top": 320, "left": 310, "attrs": { "value": "80" } },
+    { "type": "wokwi-potentiometer", "id": "ec", "top": 435, "left": 310, "attrs": { "value": "45" } },
+    { "type": "wokwi-led", "id": "pumpLed", "top": 10, "left": 520, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "valveALed", "top": 115, "left": 520, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "valveBLed", "top": 220, "left": 520, "attrs": { "color": "limegreen" } },
+    { "type": "wokwi-resistor", "id": "rPump", "top": 70, "left": 522, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rValveA", "top": 175, "left": 522, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rValveB", "top": 280, "left": 522, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h0" ] ],
+    [ "esp:D15", "dht1:SDA", "green", [ "h0" ] ],
+
+    [ "esp:3V3", "soilA:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "soilA:GND", "black", [ "h0" ] ],
+    [ "esp:D34", "soilA:SIG", "blue", [ "h0" ] ],
+
+    [ "esp:3V3", "soilB:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "soilB:GND", "black", [ "h0" ] ],
+    [ "esp:D35", "soilB:SIG", "blue", [ "h0" ] ],
+
+    [ "esp:3V3", "waterLevel:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "waterLevel:GND", "black", [ "h0" ] ],
+    [ "esp:D32", "waterLevel:SIG", "blue", [ "h0" ] ],
+
+    [ "esp:3V3", "ec:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "ec:GND", "black", [ "h0" ] ],
+    [ "esp:D33", "ec:SIG", "blue", [ "h0" ] ],
+
+    [ "esp:D26", "pumpLed:A", "blue", [ "h0" ] ],
+    [ "pumpLed:C", "rPump:1", "blue", [ "h0" ] ],
+    [ "rPump:2", "esp:GND.2", "black", [ "h0" ] ],
+
+    [ "esp:D27", "valveALed:A", "green", [ "h0" ] ],
+    [ "valveALed:C", "rValveA:1", "green", [ "h0" ] ],
+    [ "rValveA:2", "esp:GND.2", "black", [ "h0" ] ],
+
+    [ "esp:D14", "valveBLed:A", "green", [ "h0" ] ],
+    [ "valveBLed:C", "rValveB:1", "green", [ "h0" ] ],
+    [ "rValveB:2", "esp:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "smart-garden-iot-server",
+  "version": "1.0.0",
+  "description": "REST API backend for the smart vegetable garden IoT demo.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js"
+  },
+  "keywords": ["node", "express", "sqlite", "iot"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

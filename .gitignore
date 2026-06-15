@@ -1,0 +1,10 @@
+node_modules/
+.env
+npm-debug.log*
+*.local
+dist/
+server/data/
+client/dist/
+client/*.tsbuildinfo
+client/vite.config.js
+client/vite.config.d.ts

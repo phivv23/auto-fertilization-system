@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #eef2f7;
+  color: #172033;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.watering-zone {
+  position: relative;
+  overflow: hidden;
+}
+
+.watering-zone::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, #168c92, #2f80ed, #1f9d63);
+  animation: water-flow 1.4s linear infinite;
+}
+
+@keyframes water-flow {
+  from {
+    transform: translateX(-40%);
+  }
+  to {
+    transform: translateX(40%);
+  }
+}
